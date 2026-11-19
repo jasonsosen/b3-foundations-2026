@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SysDynLabModel version="1">
+  <!--P: G=1/(s^2+0.4s); r steps to 1 m at 1 s; d steps to 0.0 N at 8 s. Derivative = delayed finite difference in this app; no derivative filter. All integrators start at zero; no saturation. P-D: continuous target 4/(s+2)^2. I-PD: continuous target 1/(s+1)^3.-->
+  <SimSettings dt="0.002" duration="20" solver="rk4" />
+  <Counters blockId="100" wireId="200" />
+  <Blocks>
+    <Block id="1" type="step" x="40" y="170" label="r [m]: 0 -&gt; 1 at 1 s" showName="true">
+      <Parameters>
+        <Param name="stepTime" type="number">1</Param>
+        <Param name="initial" type="number">0</Param>
+        <Param name="final" type="number">1</Param>
+      </Parameters>
+    </Block>
+    <Block id="2" type="sum" x="230" y="170" label="e = r - x [m]" showName="true">
+      <Parameters>
+        <Param name="signs" type="string">+-</Param>
+      </Parameters>
+    </Block>
+    <Block id="3" type="gain" x="460" y="100" label="Kp = 4.0 N/m (on e)" showName="true">
+      <Parameters>
+        <Param name="K" type="number">4.0</Param>
+      </Parameters>
+    </Block>
+    <Block id="4" type="step" x="930" y="410" label="d [N]: optional -0.8 at 8 s" showName="true">
+      <Parameters>
+        <Param name="stepTime" type="number">8</Param>
+        <Param name="initial" type="number">0</Param>
+        <Param name="final" type="number">0.0</Param>
+      </Parameters>
+    </Block>
+    <Block id="20" type="sum" x="920" y="170" label="P: control force u [N]" showName="true">
+      <Parameters>
+        <Param name="signs" type="string">+</Param>
+      </Parameters>
+    </Block>
+    <Block id="10" type="subsystem" x="1130" y="170" label="Plant: xdd = u + d - 0.4 v" showName="true" width="240" height="100">
+      <Parameters>
+        <Param name="name" type="string">Plant: xdd = u + d - 0.4 v</Param>
+        <Param name="enableMode" type="string">off</Param>
+        <Param name="disableAction" type="string">reset</Param>
+      </Parameters>
+    </Block>
+    <Block id="5" type="mux" x="1450" y="90" label="r / x [m]" showName="true">
+      <Parameters>
+        <Param name="nInputs" type="number">2</Param>
+      </Parameters>
+    </Block>
+    <Block id="6" type="scope" x="1620" y="90" label="Position: r, x [m]" showName="true">
+      <Parameters>
+        <Param name="nInputs" type="number">1</Param>
+        <Param name="timeWindow" type="number">24</Param>
+      </Parameters>
+    </Block>
+    <Block id="7" type="scope" x="1130" y="440" label="Control force u [N]" showName="true">
+      <Parameters>
+        <Param name="nInputs" type="number">1</Param>
+        <Param name="timeWindow" type="number">24</Param>
+      </Parameters>
+    </Block>
+    <Block id="8" type="scope" x="1450" y="300" label="Velocity v [m/s]" showName="true">
+      <Parameters>
+        <Param name="nInputs" type="number">1</Param>
+        <Param name="timeWindow" type="number">24</Param>
+      </Parameters>
+    </Block>
+    <Block id="11" type="inport" x="40" y="120" label="u [N]" showName="true" parent="10">
+      <Parameters>
+        <Param name="port" type="number">1</Param>
+      </Parameters>
+    </Block>
+    <Block id="12" type="inport" x="40" y="260" label="d [N]" showName="true" parent="10">
+      <Parameters>
+        <Param name="port" type="number">2</Param>
+      </Parameters>
+    </Block>
+    <Block id="13" type="sum" x="240" y="160" label="u + d - b v" showName="true" parent="10">
+      <Parameters>
+        <Param name="signs" type="string">++-</Param>
+      </Parameters>
+    </Block>
+    <Block id="14" type="gain" x="430" y="160" label="1/m = 1 kg^-1" showName="true" parent="10">
+      <Parameters>
+        <Param name="K" type="number">1</Param>
+      </Parameters>
+    </Block>
+    <Block id="15" type="integrator" x="630" y="160" label="v [m/s], v(0)=0" showName="true" parent="10">
+      <Parameters>
+        <Param name="ic" type="number">0</Param>
+        <Param name="min" type="string">-Infinity</Param>
+        <Param name="max" type="string">Infinity</Param>
+      </Parameters>
+    </Block>
+    <Block id="16" type="integrator" x="830" y="160" label="x [m], x(0)=0" showName="true" parent="10">
+      <Parameters>
+        <Param name="ic" type="number">0</Param>
+        <Param name="min" type="string">-Infinity</Param>
+        <Param name="max" type="string">Infinity</Param>
+      </Parameters>
+    </Block>
+    <Block id="17" type="gain" x="470" y="370" label="b = 0.4 N s/m" showName="true" parent="10">
+      <Parameters>
+        <Param name="K" type="number">0.4</Param>
+      </Parameters>
+    </Block>
+    <Block id="18" type="outport" x="1050" y="160" label="x [m]" showName="true" parent="10">
+      <Parameters>
+        <Param name="port" type="number">1</Param>
+      </Parameters>
+    </Block>
+    <Block id="19" type="outport" x="1050" y="330" label="v [m/s]" showName="true" parent="10">
+      <Parameters>
+        <Param name="port" type="number">2</Param>
+      </Parameters>
+    </Block>
+  </Blocks>
+  <Wires>
+    <Wire id="1" fromBlock="1" fromPort="0" toBlock="2" toPort="0" />
+    <Wire id="2" fromBlock="10" fromPort="0" toBlock="2" toPort="1" waypoints="1400,203;1400,650;190,650;190,198" />
+    <Wire id="3" fromBlock="2" fromPort="0" toBlock="3" toPort="0" />
+    <Wire id="4" fromBlock="3" fromPort="0" toBlock="20" toPort="0" />
+    <Wire id="5" fromBlock="20" fromPort="0" toBlock="10" toPort="0" />
+    <Wire id="6" fromBlock="4" fromPort="0" toBlock="10" toPort="1" />
+    <Wire id="7" fromBlock="1" fromPort="0" toBlock="5" toPort="0" waypoints="170,191;170,30;1410,30;1410,104" />
+    <Wire id="8" fromBlock="10" fromPort="0" toBlock="5" toPort="1" />
+    <Wire id="9" fromBlock="5" fromPort="0" toBlock="6" toPort="0" />
+    <Wire id="10" fromBlock="20" fromPort="0" toBlock="7" toPort="0" waypoints="1060,191;1060,461" />
+    <Wire id="11" fromBlock="10" fromPort="1" toBlock="8" toPort="0" />
+    <Wire id="12" fromBlock="11" fromPort="0" toBlock="13" toPort="0" parent="10" />
+    <Wire id="13" fromBlock="12" fromPort="0" toBlock="13" toPort="1" parent="10" />
+    <Wire id="14" fromBlock="17" fromPort="0" toBlock="13" toPort="2" parent="10" />
+    <Wire id="15" fromBlock="13" fromPort="0" toBlock="14" toPort="0" parent="10" />
+    <Wire id="16" fromBlock="14" fromPort="0" toBlock="15" toPort="0" parent="10" />
+    <Wire id="17" fromBlock="15" fromPort="0" toBlock="16" toPort="0" parent="10" />
+    <Wire id="18" fromBlock="15" fromPort="0" toBlock="17" toPort="0" parent="10" />
+    <Wire id="19" fromBlock="16" fromPort="0" toBlock="18" toPort="0" parent="10" />
+    <Wire id="20" fromBlock="15" fromPort="0" toBlock="19" toPort="0" parent="10" />
+  </Wires>
+</SysDynLabModel>

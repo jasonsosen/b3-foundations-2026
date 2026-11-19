@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="SysDynLabでP・PD・PID制御をつくり、応答と定常偏差を調べる。" name="description"/>
+<title>第5回 フィードバック制御｜曹研究室 B3基礎教育</title>
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../assets/styles.css" rel="stylesheet"/>
+
+<style>.lesson05{line-height:1.9}.lesson05 h2{font-size:23px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:20px}.lesson05 h3{font-size:19px;margin-top:28px}.lesson05 p{margin:14px 0}.lesson05 img{display:block;max-width:100%;height:auto;margin:24px auto}.lesson05 table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}.lesson05 td,.lesson05 th{padding:10px;border-bottom:1px solid var(--line);text-align:left}.lesson05 th{background:var(--wash)}.lesson05 details{padding:12px 16px;background:var(--wash);margin:20px 0}.lesson05 summary{cursor:pointer;font-weight:600}.lesson05 code{background:var(--wash);overflow-wrap:anywhere}.lesson05 li{margin:9px 0}.lesson05 mjx-container[display=true]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:10px 0}.lesson05 .button.primary{background:#b91c1c}.lesson05 a{overflow-wrap:anywhere}.lesson05 .task-card{border-left:5px solid #a52121;background:#fff7f5;padding:18px 22px;margin:24px 0;border-radius:0 6px 6px 0}.lesson05 .task-card h3{color:#a52121;margin:0 0 12px;font-size:20px}.lesson05 .task-card p{margin:10px 0}.lesson05 .task-card ol{padding-left:24px;margin:10px 0}.lesson05 .task-card li{margin:8px 0}@media(max-width:600px){.lesson05 .task-card{padding:14px}.lesson05 .task-card h3{font-size:18px}}</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><a class="brand" href="../../"><span aria-hidden="true" class="brand-mark">曹</span><span>曹研究室<span class="brand-sub">2026年度 / B3基礎教育</span></span></a><a class="all-lessons" href="../../">授業一覧</a></header>
+<div class="lesson-layout">
+<aside class="course-nav course-schedule"><p>授業日程</p><nav aria-label="全15回の授業日程"><ol><li><a class="schedule-entry" href="../01/"><span class="schedule-meta"><span>第1回</span><time datetime="2026-10-01">2026/10/01</time></span><span class="schedule-title">ColabとPythonの基礎</span></a></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第2回</span><time datetime="2026-10-08">2026/10/08</time></span><span class="schedule-title">業界研究会①</span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第3回</span><time datetime="2026-10-15">2026/10/15</time></span><span class="schedule-title">機械基礎学力確認試験：熱力学・機械力学・計測・制御</span></div></li><li><a class="schedule-entry" href="../02/"><span class="schedule-meta"><span>第4回</span><time datetime="2026-10-22">2026/10/22</time></span><span class="schedule-title">ターミナルでPythonプログラムを実行する</span></a></li><li><a class="schedule-entry" href="../03/"><span class="schedule-meta"><span>第5回</span><time datetime="2026-10-29">2026/10/29</time></span><span class="schedule-title">小球のシミュレーション・MuJoCoの基礎</span></a></li><li><a class="schedule-entry" href="../04/"><span class="schedule-meta"><span>第6回</span><time datetime="2026-11-05">2026/11/05</time></span><span class="schedule-title">台車型倒立振子のモデリング・システム同定（任意）</span></a></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第7回</span><time datetime="2026-11-12">2026/11/12</time></span><span class="schedule-title">業界研究会②</span></div></li><li><a class="schedule-entry" href="../05/" aria-current="page"><span class="schedule-meta"><span>第8回</span><time datetime="2026-11-19">2026/11/19</time></span><span class="schedule-title">制御実験：フィードバック制御・P・PD・PID制御</span></a></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第9回</span><time datetime="2026-11-26">2026/11/26</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第10回</span><time datetime="2026-12-03">2026/12/03</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第11回</span><time datetime="2026-12-10">2026/12/10</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第12回</span><time datetime="2026-12-17">2026/12/17</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第13回</span><time datetime="2027-01-14">2027/01/14</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第14回</span><time datetime="2027-01-21">2027/01/21</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第15回</span><time datetime="2027-01-28">2027/01/28</time></span></div></li></ol></nav></aside>
+<main class="lesson-page lesson05" id="main"><nav aria-label="パンくず" class="breadcrumb"><a href="../../">B3基礎教育</a><span>/</span><span>第5回</span></nav><div class="pdf-actions"><a class="button primary" href="https://sim.sysdynlab.com/" rel="noopener" target="_blank">SysDynLabで実験する ↗</a><a class="download-link" download="" href="../../materials/05/sysdynlab/P_example.xml">P制御モデルを保存</a><a class="download-link" download="" href="../../materials/05/student_bundle.zip">学生用一式を保存</a></div><header class="lesson-heading"><h1>自分でつくるフィードバック制御</h1></header>
+<p><strong>2026年11月19日 · 180分 · SysDynLab</strong></p>
+<p>台車を目標位置まで動かし、そこで止める。P制御の配布モデルから始め、制御式を手掛かりに回路を自分で追加する。今日はPythonのコードを書かず、ブロックと信号線で制御入力をつくる。</p>
+<p><a href="https://sim.sysdynlab.com/">SysDynLabを開く</a>　／　<a href="../../materials/05/sysdynlab/P_example.xml">P制御のモデルを保存</a>　／　<a href="../../materials/05/sysdynlab/student_plant.xml">動力学だけのモデル</a></p>
+<p>教材をまとめて使う場合は <a href="../../materials/05/student_bundle.zip">学生用一式</a> を保存して展開する。Notebookは閲覧用で、モデルXMLは同梱ファイルからSysDynLabへ読み込む。</p>
+<p><strong>配布するもの：</strong> 台車の動力学、P制御の完成例、目標・外乱・グラフ。<br/>
+<strong>自分でつくるもの：</strong> PD・P-D、PID・PI-D・I-PDの制御器と、その検証結果。PIDという一体型ブロックは使わず、基本ブロックを組み合わせる。</p>
+<p><img alt="実験の流れ" src="../../materials/05/assets/lesson_flow.svg"/></p>
+<p>導入15分 → <strong>操作15分・P制御25分・Dの実験35分・Iの実験35分・設計と再検証40分</strong> → 共有15分。太字の150分は各自で操作・計算・比較する時間。全員がP・PD・P-D・PID・PI-D・I-PDと、二次・三次の規範モデルによる設計をすべて行う。自分で作った回路を別名で保存して改造してよい。</p>
+<h3>実験の進め方</h3>
+<p><strong>試行錯誤の段階では、AIを使わないこと。</strong> チャット、検索のAI回答、コード・配線生成も使わない。ゲインの働きや調整法をWeb・参考資料・解答で先に調べず、まず自分の観察から考える。操作方法はこのページを参照し、操作で困ったら教員に聞いてよい。</p>
+<ol>
+<li><strong>自分で試す：</strong> 一度に変えるゲインは1つ。変更前に予想を書き、実行後に波形を観察する。</li>
+<li><strong>自分でまとめる：</strong> 速さ、行き過ぎ、振動、最終的な差、入力について、何が変わったかを書く。</li>
+<li><strong>目標波形へ近づける：</strong> 自分のまとめを書いてから、各方式の「目標波形」を開く。ここもAIは使わず、自分で調整する。</li>
+<li><strong>理論で確かめる：</strong> 試行錯誤と調整の記録を教員に見せてから、第6節の解説を読む。</li>
+</ol>
+<p>記録は短くてよい。各方式で3条件以上を比較し、次の項目を残す。</p>
+<table>
+<thead>
+<tr>
+<th>変更したゲイン（前→後）</th>
+<th>実行前の予想</th>
+<th>波形で分かったこと</th>
+<th>次に試すこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自分の設定を書く</td>
+<td>一文で予想</td>
+<td>図と一文で記録</td>
+<td>理由も一言</td>
+</tr>
+</tbody>
+</table>
+<details><summary>目標波形の見方・比較条件</summary>
+<p><strong>目標波形の読み方：</strong> 青線は到達したい位置応答、破線は目標位置1 m。左は外乱なし、右は8秒から \(-0.8\) Nの外力あり。どちらも初期位置・速度0、目標の切替は1秒。位置の時間軸・縦軸をそろえて比較する。モデルの質量・抵抗、目標と外乱の条件は変えない。</p>
+<p>目標は各制御式で実現できる連続時間モデルから計算している。正解ゲインは表示しない。数値微分の影響もあるため、曲線の完全一致ではなく、速さ・行き過ぎ・落ち着き方・最終的な差が近づいたかを判断する。自分の制御入力 \(u\) も保存し、位置だけでは見えない違いを調べる。</p>
+</details>
+<h2 id="section-0">1｜何を制御するのか</h2>
+<p><img alt="台車のモデル" src="../../materials/05/assets/cart_model.png"/></p>
+<p>台車の位置を \(x\)、速度を \(v\)、目標位置を \(r\) とする。右向きが正。制御器が決める力が \(u\)、外から加わる力が \(d\) である。</p>
+<p>\[m\ddot{x}=u+d-b\dot{x},\qquad e=r-x\]</p>
+<p>質量 \(m=1\ \mathrm{kg}\)、粘性抵抗係数 \(b=0.4\ \mathrm{N\,s/m}\)。初期位置・初速度は0。目標は1秒で0 mから1 mに変わる。外乱は最初は0 Nとし、後で8秒から一定の力を加える。</p>
+<p>ここでは振子を取り付けず、台車の位置制御を扱う。入力制限、センサ雑音、乾性摩擦は加えていない。\(b\dot{x}\) は速度に比例する抵抗、\(d\) は別に加える外力である。</p>
+<h3>ブロック線図の読み方</h3>
+<p><img alt="信号とフィードバック" src="../../materials/05/assets/p_loop.svg"/></p>
+<p><strong>ブロックは計算、矢印は信号の向き。</strong> 左から右に力が伝わる機械図ではない。位置の信号を下の線で戻し、目標と比較することでフィードバックになる。</p>
+<ul>
+<li><code>Sum</code> の <code>+</code> と <code>−</code> は、その入力を足すか引くかを表す。目標の線を <code>+</code>、位置の線を <code>−</code> に入れると \(e=r-x\)。</li>
+<li>分岐した線には同じ値が流れる。グラフへ送っても、制御に使う信号は減らない。</li>
+<li>線が交差して見えても接続とは限らない。接続先の入力ポートをたどる。1つの入力には1本の線、1つの出力からは複数の線を出せる。</li>
+<li>\(r,x,e\) の単位は m、\(v\) は m/s、\(u,d\) は N。単位を見れば、つなぎ方やGainの意味を確かめられる。</li>
+</ul>
+<h3>まず使うブロック</h3>
+<table>
+<thead>
+<tr>
+<th>ブロック</th>
+<th>何をするか</th>
+<th>この実験での使い方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step</td>
+<td>指定時刻に値を切り替える</td>
+<td>目標 \(r\)、外乱 \(d\)</td>
+</tr>
+<tr>
+<td>Sum</td>
+<td>入力を符号付きで足す</td>
+<td>\(r-x\)、力や制御項の合計</td>
+</tr>
+<tr>
+<td>Gain</td>
+<td>入力に定数を掛ける</td>
+<td>\(K_Pe\)、\(b v\)、\(1/m\)</td>
+</tr>
+<tr>
+<td>Integrator</td>
+<td>入力を時間積分する</td>
+<td>加速度→速度、速度→位置、誤差の蓄積</td>
+</tr>
+<tr>
+<td>Plotter</td>
+<td>入力信号を時刻に対して描く</td>
+<td>目標と位置、速度、制御入力</td>
+</tr>
+<tr>
+<td>Mux</td>
+<td>信号をまとめて送る</td>
+<td>\(r\) と \(x\) を同じグラフで比較</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gainは役割で意味が変わる。</strong> 台車の中の \(b\) は物理パラメータ、台車の外の \(K_P\) は自分で設計する制御ゲインである。</p>
+<p>後半で使う <code>Derivative</code> は入力の変化率を計算する。<code>Transfer Fn</code> は分子・分母の係数で伝達関数を表し、<code>Subsystem</code> は複数のブロックをまとめた箱である。配布モデルの「台車」を開くと内部を確認できる。</p>
+<h2 id="section-1">2｜SysDynLabを操作する（15分）</h2>
+<div class="task-card" role="note">
+<h3 style="color:#a52121">準備｜開く → 実行 → 変更 → 保存</h3>
+<p>Pモデルを開き、位置と入力のグラフを見る。Gainを1回変更して再実行し、別名で保存する。</p>
+<p><strong>完了の目安：</strong> 保存したモデルを開き直し、同じ結果を出せる。</p>
+</div>
+<h3>開く・動かす・保存する</h3>
+<ol>
+<li>上の <strong>P制御モデル</strong> をPCに保存し、SysDynLabの <strong>File → Open</strong> で読み込む。ウェブにXMLの文字が表示された場合は、そのファイルを保存して読み込む。</li>
+<li><strong>Simulation</strong> で <code>Method = RK4</code>、<code>Step dt = 0.002</code>、<code>Stop time = 20</code> にする。読み込み時にdtが変わる場合があるので、数値を確認する。</li>
+<li><strong>Run</strong> を押す。終了後、右側の「位置」の <strong>Plotterをダブルクリック</strong> する。目標 \(r\) と位置 \(x\) の2本を確認する。「制御入力」のPlotterも開く。</li>
+<li>Gainをダブルクリックし、<code>K</code> を変更して <strong>Apply</strong>。もう一度Runする。同じ初期状態からの実験として比較する。</li>
+<li><strong>File → Save</strong> で自分の名前を付けて保存する。自動保存はない。比較前のモデルも別名で残す。</li>
+</ol>
+<p><strong>図を比較する：</strong> Plotterでホイールを使って拡大し、ドラッグで表示範囲を動かす。<code>Fit</code> で全体へ戻す。1秒付近を見るときは横軸の範囲を絞る。グラフのスクリーンショットを保存し、ファイル名に方式とゲインを書く。別条件を実行する前に前の図を残しておく。</p>
+<p><img alt="SysDynLabのP制御モデル" src="../../materials/05/sysdynlab/teacher_P_overview.png"/></p>
+<p>左はブロックの一覧、中央は配線する場所、上は計算条件とRun。図の右上は位置、右下は速度、下側は制御入力のPlotter。</p>
+<h3>追加・接続・変更</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ブロックを追加</td>
+<td>左の一覧から中央へドラッグ</td>
+</tr>
+<tr>
+<td>線をつなぐ</td>
+<td>出力ポートから入力ポートへドラッグ。ポートを順にクリックしてもよい</td>
+</tr>
+<tr>
+<td>信号を分岐</td>
+<td>同じ出力から別の入力へつなぐ。既存の線からはCtrlを押してドラッグ（MacはCmd）</td>
+</tr>
+<tr>
+<td>係数・初期値・符号を変更</td>
+<td>ブロックをダブルクリック → 値を変更 → Apply</td>
+</tr>
+<tr>
+<td>線・ブロックを削除／元に戻す</td>
+<td>選択してDelete／Ctrl+Z</td>
+</tr>
+<tr>
+<td>台車の中を見る／戻る</td>
+<td>Subsystemをダブルクリック／上の階層表示またはEsc</td>
+</tr>
+<tr>
+<td>全体を画面に収める</td>
+<td>View → Fit</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Gainの変更画面" src="../../materials/05/sysdynlab/teacher_P_gain.png"/></p>
+<h3>台車の箱の中</h3>
+<p><img alt="台車の動力学ブロック" src="../../materials/05/assets/plant.svg"/></p>
+<p>\[a=\frac{u+d-bv}{m},\qquad v=\int a\,dt,\qquad x=\int v\,dt\]</p>
+<p>台車の上側入力が \(u\)、下側入力が \(d\)。上側出力が \(x\)、下側出力が \(v\)。<code>Sum (++−)</code> → <code>Gain (1/m)</code> → <code>Integrator</code> → <code>Integrator</code> で運動方程式を計算する。2つのIntegratorの初期値は0。</p>
+<p>台車内部の \(b v\) を戻す線は物理的な抵抗を表す。外側で位置を戻す線は制御のためのフィードバックであり、役割が違う。</p>
+<h2 id="section-2">3｜P制御を自分で調整する（25分）</h2>
+<p>\[u=K_Pe=K_P(r-x)\]</p>
+<p>配布モデルを開き、\(K_P=4\) から始める。この値は操作用の初期値であり、下の目標波形の答えではない。</p>
+<div class="task-card" role="note">
+<h3 style="color:#a52121">課題1｜Pを調整する〈AI禁止〉</h3>
+<ol>
+<li><strong>試す：</strong> 外乱0で \(K_P\) を3通り以上変更。毎回、予想→実行→観察の順で進める。</li>
+<li><strong>比べる：</strong> 同じゲインで8秒から外乱 \(-0.8\) Nを加える（終了60秒）。</li>
+<li><strong>調整する：</strong> 自分のまとめを書いてから、下の目標波形を開いて近づける。</li>
+</ol>
+<p><strong>残すもの：</strong> ゲイン・位置と入力の図・「変わったこと／変わらなかったこと」。終端付近まで観察する。</p>
+</div>
+<details class="target-waveform"><summary>Pの目標波形｜自分のまとめを書いてから開く・AI禁止</summary>
+<p><img alt="Pの到達目標：左は外乱なし、右は一定外乱あり" src="../../materials/05/assets/target_P.png"/></p>
+<p>初期の結果・調整後・この目標を同じ軸で比較する。近づいた点と、まだ違う点を自分の言葉で説明する。</p>
+</details>
+<h2 id="section-3">4｜PDとP-Dをつくって比べる（35分）</h2>
+<p>\[\text{PD：}\quad u=K_Pe+K_D\dot e\]</p>
+<p>\[\text{P-D：}\quad u=K_Pe-K_D\dot x\]</p>
+<div class="task-card" role="note">
+<h3 style="color:#a52121">課題2｜PDとP-Dをつくる〈AI禁止〉</h3>
+<ol>
+<li><strong>つくる：</strong> 上の式から2つの回路を配線。P-Dには台車の速度出力 \(v\) を使う。</li>
+<li><strong>試す：</strong> \(K_P\) を固定し、\(K_D\) を0を含め3通り以上変更。PDとP-Dは同じゲインで比較する。</li>
+<li><strong>比べる：</strong> 外乱の有無、1秒付近の入力、振動、最終的な差を見る。</li>
+<li><strong>調整する：</strong> 自分のまとめを書いてから、下の2つの目標へ近づける。一度に変えるゲインは1つ。</li>
+</ol>
+<p><strong>残すもの：</strong> 2つの回路・比較図・「Dを加えた違い／微分する信号の違い」。目標2枚は同じゲインの組で再現する。</p>
+</div>
+<details class="target-waveform"><summary>PDの目標波形｜自分のまとめを書いてから開く・AI禁止</summary>
+<p><img alt="PDの到達目標：左は外乱なし、右は一定外乱あり" src="../../materials/05/assets/target_PD.png"/></p>
+<p>初期の結果・調整後・この目標を同じ軸で比較する。近づいた点と、まだ違う点を自分の言葉で説明する。</p>
+</details>
+<details class="target-waveform"><summary>P-Dの目標波形｜自分のまとめを書いてから開く・AI禁止</summary>
+<p><img alt="P-Dの到達目標：左は外乱なし、右は一定外乱あり" src="../../materials/05/assets/target_P-D.png"/></p>
+<p>初期の結果・調整後・この目標を同じ軸で比較する。近づいた点と、まだ違う点を自分の言葉で説明する。</p>
+</details>
+<h2 id="section-4">5｜PID・PI-D・I-PDをつくって比べる（35分）</h2>
+<p>\[q(t)=\int_0^t e(\tau)\,d\tau\]</p>
+<p>\[\text{PID：}\quad u=K_Pe+K_Iq+K_D\dot e\]</p>
+<p>\[\text{PI-D：}\quad u=K_Pe+K_Iq-K_D\dot x\]</p>
+<p>\[\text{I-PD：}\quad u=K_Iq-K_Px-K_D\dot x\]</p>
+<div class="task-card" role="note">
+<h3 style="color:#a52121">課題3｜Iを加えて比べる〈AI禁止・各自で全方式を実施〉</h3>
+<ol>
+<li><strong>つくる：</strong> 各自でPID・PI-D・I-PDの3方式をつくる。Integratorには \(e\) を入力し、初期値を0にする。</li>
+<li><strong>試す：</strong> \(K_I=0\) も含め、\(K_P,K_D\) を固定して \(K_I\) を3通り以上変更。</li>
+<li><strong>比べる：</strong> 外乱なし／ありの位置・入力を保存。方式同士は同じゲインで比較する。</li>
+<li><strong>調整する：</strong> 自分のまとめ後、3方式それぞれの目標へ近づけ、回路の違いと発見を記録する。</li>
+</ol>
+<p><strong>残すもの：</strong> 回路・比較図・「Iを加えて変わったこと」。落ち着かない結果も残す。</p>
+</div>
+<details><summary>比較するときの注意</summary>
+<p>I-PDで \(K_I=0\) のとき動かなくても、それだけで配線ミスとは判断しない。1秒付近の入力と外乱後の位置を観察する。</p>
+<p>下のPIDとPI-Dの目標は同じゲインの組、I-PDの目標は別の組。方式間の比較と目標への調整は分けて行う。</p>
+</details>
+<details class="target-waveform"><summary>PIDの目標波形｜自分のまとめを書いてから開く・AI禁止</summary>
+<p><img alt="PIDの到達目標：左は外乱なし、右は一定外乱あり" src="../../materials/05/assets/target_PID.png"/></p>
+<p>初期の結果・調整後・この目標を同じ軸で比較する。近づいた点と、まだ違う点を自分の言葉で説明する。</p>
+</details>
+<details class="target-waveform"><summary>PI-Dの目標波形｜自分のまとめを書いてから開く・AI禁止</summary>
+<p><img alt="PI-Dの到達目標：左は外乱なし、右は一定外乱あり" src="../../materials/05/assets/target_PI-D.png"/></p>
+<p>初期の結果・調整後・この目標を同じ軸で比較する。近づいた点と、まだ違う点を自分の言葉で説明する。</p>
+</details>
+<details class="target-waveform"><summary>I-PDの目標波形｜自分のまとめを書いてから開く・AI禁止</summary>
+<p><img alt="I-PDの到達目標：左は外乱なし、右は一定外乱あり" src="../../materials/05/assets/target_I-PD.png"/></p>
+<p>初期の結果・調整後・この目標を同じ軸で比較する。近づいた点と、まだ違う点を自分の言葉で説明する。</p>
+</details>
+<h2 id="section-5">6｜実験を終えてから、式で確かめる（設計まで40分）</h2>
+<p><strong>第3〜5節の試行錯誤・目標への調整・自分のまとめを教員に見せてから進む。</strong> 先に解説を読まず、自分の説明を残しておく。ここからは理論を使って検討し、設計する。</p>
+<details class="after-trial-theory"><summary>実験後に読む：Pの観察と定常偏差</summary>
+<h3>伝達関数で読む</h3>
+<p>初期値を0とし、運動方程式をラプラス変換すると、</p>
+<p>\[ (ms^2+bs)X(s)=U(s)+D(s),\qquad G(s)=\frac{X(s)}{U(s)}\bigg|_{D=0}=\frac{1}{ms^2+bs} \]</p>
+<p>\(U=K_P(R-X)\) を代入して整理する。</p>
+<p>\[X(s)=\underbrace{\frac{K_P}{ms^2+bs+K_P}}_{T_P(s)}R(s)+\underbrace{\frac{1}{ms^2+bs+K_P}}_{H_P(s)}D(s)\]</p>
+<p>\(T_P\) は目標から位置への応答、\(H_P\) は外乱から位置への応答を表す。</p>
+<p>分母を \(m\) で割り、二次系の標準形 \(s^2+2\zeta\omega_ns+\omega_n^2\) と比べると、</p>
+<p>\[\omega_n=\sqrt{\frac{K_P}{m}},\qquad \zeta=\frac{b}{2\sqrt{mK_P}}\]</p>
+<p>\(\omega_n\) は応答の速さの尺度、\(\zeta\) は振動の減衰を表す。\(K_P\) を大きくすると \(\omega_n\) は増えるが、\(\zeta\) は小さくなる。速くしたいのに振動が増える、という実験結果につながる。</p>
+<h3>定常偏差はなぜ残るのか</h3>
+<p><strong>この台車では、外乱がなければP制御でもステップ目標への定常偏差は0。</strong> ここで問題にするのは、一定の外力が加わった場合である。</p>
+<p>\[E(s)=R(s)-X(s)=\{1-T_P(s)\}R(s)-H_P(s)D(s)\]</p>
+<p>一定目標 \(r_0\)、一定外乱 \(d_0\) に対し、安定な閉ループで最終値の定理を使う。</p>
+<p>\[e_{\mathrm{ss}}=\lim_{s\to0}sE(s)
+=\{1-T_P(0)\}r_0-H_P(0)d_0
+=-\frac{d_0}{K_P}\]</p>
+<p>開始時刻が1秒・8秒でも最終値は同じ。遅延を表す \(e^{-s t_0}\) は \(s\to0\) で1になる。</p>
+<p>止まったときには \(u+d_0=0\)。P制御では力を出し続けるために \(u=K_Pe\) の <strong>誤差が必要</strong> になる。自分のゲインから予測した偏差とグラフを比較しよう。</p>
+</details>
+<details class="after-trial-theory"><summary>実験後に読む：Dの観察と減衰</summary>
+<h3>Dが変える係数</h3>
+<p>P-Dを代入すると、</p>
+<p>\[m\ddot x+(b+K_D)\dot x+K_Px=K_Pr+d\]</p>
+<p>\[\frac{X}{R}\bigg|_{D=0}=\frac{K_P}{ms^2+(b+K_D)s+K_P}\]</p>
+<p>\[\omega_n=\sqrt{\frac{K_P}{m}},\qquad \zeta=\frac{b+K_D}{2\sqrt{mK_P}}\]</p>
+<p>\(K_P\) を固定しても、\(K_D\) によって減衰を変えられる。\(0&lt;\zeta&lt;1\) は不足制動、\(\zeta=1\) は臨界制動、\(\zeta&gt;1\) は過制動。Dを大きくし過ぎれば、振動が減っても応答は遅くなる。</p>
+<h3>PDとP-Dの伝達関数はどこが違う？</h3>
+<p>\[T_{PD}(s)=\frac{K_Ds+K_P}{ms^2+(b+K_D)s+K_P},\qquad T_{P-D}(s)=\frac{K_P}{ms^2+(b+K_D)s+K_P}\]</p>
+<p>分母は同じでも分子が違う。したがって、極が同じでも目標への過渡応答まで同じとは限らない。この式は理想微分による連続時間モデル。数値微分やフィルタを入れた回路では、その影響も加わる。</p>
+<p>停止後は速度が0なのでD項も0。一定外乱に対する偏差はPと同じ \(e_{\mathrm{ss}}=-d_0/K_P\) のまま残る。</p>
+</details>
+<details class="after-trial-theory"><summary>実験後に読む：Iの観察と定常偏差</summary>
+<h3>伝達関数で確かめる</h3>
+<p>PI-Dでは、</p>
+<p>\[\Delta(s)=ms^3+(b+K_D)s^2+K_Ps+K_I\]</p>
+<p>\[X(s)=\frac{K_Ps+K_I}{\Delta(s)}R(s)+\frac{s}{\Delta(s)}D(s)\]</p>
+<p>一定外乱に対する誤差の伝達関数は \(E/D=-s/\Delta(s)\)。\(D=d_0/s\) とすると、</p>
+<p>\[e_{\mathrm{ss},d}=\lim_{s\to0}s\left(-\frac{s}{\Delta(s)}\frac{d_0}{s}\right)=0\]</p>
+<p>目標側も \(T(0)=1\) なので、安定なら一定目標への偏差は0。積分器は誤差が0になると増加を止め、その時点の値を保持するため、\(u=-d_0\) を出し続けられる。</p>
+<h3>正のゲインなら必ず安定？</h3>
+<p>この理想モデルでは、\(m,b+K_D,K_P,K_I&gt;0\) に加え、三次系の安定条件は</p>
+<p>\[ (b+K_D)K_P&gt;mK_I \]</p>
+<p>となる。Iを強くし過ぎるとこの条件を満たさなくなる。実装した数値微分・フィルタ・刻み幅の影響は別途確認する。</p>
+<h3>I-PD：どの信号にPとDをかけるか</h3>
+<p>\[u=K_Iq-K_Px-K_D\dot x\]</p>
+<p>PI-DのP項を誤差から位置に変えるとI-PDになる。目標は積分項を通じて入力に反映される。</p>
+<p>\[T_{PI-D}(s)=\frac{K_Ps+K_I}{\Delta(s)},\qquad T_{I-PD}(s)=\frac{K_I}{\Delta(s)}\]</p>
+<p>I-PDでは目標で止まってもP項 \(-K_Pr\) が残る。積分項は \(K_Pr-d_0\) となり、両者の合計が外力を打ち消す。</p>
+<p>同じゲインで比較した結果を振り返る。分母は同じ、分子は異なる。「I-PDなら常に速く、行き過ぎもない」とは限らない。</p>
+</details>
+<details class="after-trial-theory"><summary>実験後に読む：1秒付近の入力と数値微分</summary>
+<p>PDでは目標の微分も入力に入り、P-Dでは出力の微分だけが入る。目標が一定の間は \(\dot e=-\dot x\) だが、切替の瞬間は異なる。Derivativeの有限差分で現れる鋭いピークはdtに依存する。理想微分のインパルスを、有限のピーク値と同一視しない。実機では雑音や微分フィルタも検討する。</p>
+</details>
+<p>これまでの実験でよかった応答を一つ選ぶ。次は、欲しい応答を表す式からゲインを求め、試行錯誤の結果と比較する。<strong>ここで回路をつくり直す必要はない。変更するのはゲインである。</strong></p>
+<h3>減衰比と固有角周波数：波形の何を決めるのか</h3>
+<p><strong>ここは試行錯誤を終えてから読む。</strong> 自分が観察した「振動する／しない」「速い／遅い」を、2つの量で整理する。</p>
+<p>外乱なし・初期状態0の二次系を、次の標準形で考える。</p>
+<p>\[T(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}\]</p>
+<ul>
+<li><strong>減衰比 \(\zeta\)（ゼータ、単位なし）：</strong> 振動がどのように収まるか、目標をどの程度行き過ぎるかを決める。</li>
+<li><strong>固有角周波数 \(\omega_n\)（オメガ・エヌ、rad/s）：</strong> 応答の時間尺度を決める。同じ \(\zeta\) なら、大きいほど短い時間で同じ形の応答になる。</li>
+</ul>
+<p>この後の2枚は、比較しやすいように <strong>0秒で目標を0から1 mへ変えた図</strong>。授業の1秒切替とは時間の原点だけが違う。数値は手描きではなく、この標準形から計算したもの。</p>
+<h4>ζを変える：不足制動・臨界制動・過制動</h4>
+<p><strong>\(\omega_n=2\) rad/sを固定し、\(\zeta\) だけを変える。</strong> 3枚の横軸・縦軸は同じ。</p>
+<p><img alt="減衰比による3つの応答：不足制動・臨界制動・過制動" src="../../materials/05/assets/standard_zeta.png"/></p>
+<table>
+<thead>
+<tr>
+<th>減衰比</th>
+<th>呼び方</th>
+<th>波形の特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(0&lt;\zeta&lt;1\)</td>
+<td><strong>不足制動（不足減衰）</strong></td>
+<td>目標を行き過ぎ、振動しながら近づく。同じ \(\omega_n\) では、\(\zeta\) が小さいほど行き過ぎと振動が大きくなる。</td>
+</tr>
+<tr>
+<td>\(\zeta=1\)</td>
+<td><strong>臨界制動（臨界減衰）</strong></td>
+<td>振動せずに近づく境目。同じ \(\omega_n\) のこの標準形では、行き過ぎない応答の中で最も速い。</td>
+</tr>
+<tr>
+<td>\(\zeta&gt;1\)</td>
+<td><strong>過制動（過減衰）</strong></td>
+<td>振動せずに近づくが、同じ \(\omega_n\) の臨界制動より遅い。減衰を強くすればいつでも速く止まれる、とは限らない。</td>
+</tr>
+</tbody>
+</table>
+<p>「過制動」は、入力が大きすぎるという意味ではなく、臨界値より減衰が強い状態を指す。\(\zeta=0\) は無減衰で、振動が収まらない。上の不足制動には0を含めない。</p>
+<details><summary>波形と極の関係を確かめる</summary>
+<p>\[s_{1,2}=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}\]</p>
+<p>不足制動は複素共役の極、臨界制動は負の実重根、過制動は異なる2つの負の実根になる。不足制動の実際の振動角周波数は</p>
+<p>\[\omega_d=\omega_n\sqrt{1-\zeta^2}\]</p>
+<p>で、\(\omega_n\) そのものとは異なる。臨界・過制動は振動しないが、\(\omega_n\) は応答の時間尺度として使える。</p>
+</details>
+<h4>ωnを変える：波形の形を保ち、時間尺度を変える</h4>
+<p><strong>\(\zeta=0.5\) を固定し、\(\omega_n=1,2,4\) rad/sを比較する。</strong></p>
+<p><img alt="固有角周波数の比較：減衰比は同じ、時間尺度だけが変わる" src="../../materials/05/assets/standard_omega.png"/></p>
+<p>\(\omega_n\) を2倍にすると、ピークや同じ収束状態に達するまでの時間は半分になる。一方、目標を行き過ぎる割合は変わらない。この図ではどの曲線も約16%行き過ぎる。<strong>\(\omega_n\) を大きくするだけでは、行き過ぎの割合は減らせない。</strong></p>
+<details><summary>行き過ぎ率とピーク時刻の式</summary>
+<p>不足制動 \(0&lt;\zeta&lt;1\) では、</p>
+<p>\[M_p=\frac{x_{\max}-1}{1}=\exp\left(-\frac{\pi\zeta}{\sqrt{1-\zeta^2}}\right),\qquad t_p=\frac{\pi}{\omega_n\sqrt{1-\zeta^2}}\]</p>
+<p>\(M_p\) は割合で、百分率では \(100M_p\)%。\(\zeta=0.5\) なら約16.3%。\(t_p\) は目標を切り替えてから最初のピークまでの時間である。</p>
+</details>
+<p><strong>この波形の分類は、上に示した分子が定数の二次標準形についての説明。</strong> P-Dはこの形に合わせられる。PDは分子に \(K_Ds\) が入るため、同じ減衰比でも目標への行き過ぎが同じになるとは限らない。PID系の三次応答にも、この表をそのまま当てはめない。</p>
+<h3>P-D：減衰比と固有角周波数から設計する</h3>
+<p>規範モデルを、</p>
+<p>\[T_{\mathrm{ref}}(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}\]</p>
+<p>とする。\(\zeta\) で減衰、\(\omega_n\) で速さを選ぶ。P-Dの分母・分子を \(m\) で割り、係数を比べると、</p>
+<p>\[\boxed{K_P=m\omega_n^2,\qquad K_D=2m\zeta\omega_n-b}\]</p>
+<p><strong>自分でゲインを計算し、P-Dの回路に入力して試す。</strong> この教材では比例ゲインを \(K_P\)、速度帰還ゲインを \(K_D\) と表す。計算結果の数値は配布しない。</p>
+<p>外乱0、初期位置・速度0、1秒で目標1 m、計算刻み0.002秒、終了20秒にそろえる。台車は \(m=1\)、\(b=0.4\) のままにする。</p>
+<div class="task-card" role="note">
+<h3 style="color:#a52121">課題4A｜ζを変え、3本の波形を比べる</h3>
+<p><strong>設定：</strong> \(\omega_n=2\) rad/sを固定。\(\zeta=0.3,\ 1,\ 2\)。</p>
+<p><strong>やること：</strong> 各条件の \(K_P,K_D\) を計算 → P-Dに入力 → 実行。実行前に波形を予想する。</p>
+<p><strong>残すもの：</strong> 計算値と3本の比較図。振動・行き過ぎ・落ち着く速さの違いを説明する。</p>
+</div>
+<div class="task-card" role="note">
+<h3 style="color:#a52121">課題4B｜ωnを変え、3本の波形を比べる</h3>
+<p><strong>設定：</strong> \(\zeta=1\) を固定。\(\omega_n=1,\ 2,\ 4\) rad/s。</p>
+<p><strong>やること：</strong> 毎回 \(K_P,K_D\) の両方を計算 → P-Dに入力 → 実行。</p>
+<p><strong>残すもの：</strong> 計算値と3本の比較図。速さ・行き過ぎ・入力の大きさを説明する。</p>
+</div>
+<p>4Aと4Bの共通条件は再利用できるので、実行は合計5条件。凡例に設定値を書く。ここは式による設計なので、両ゲインを同時に設定する。</p>
+<p><strong>照合：</strong> 5条件から1案を選び、規範モデルと実験波形を重ねる。</p>
+<details><summary>規範モデルをSysDynLabに追加する方法</summary>
+<p>採用する1案は規範応答と重ねて比較する。 <code>Transfer Fn</code> を別の枝に追加する。分子に <code>ωn²の計算値</code>、分母に <code>1  2ζωnの計算値  ωn²の計算値</code> を入力する（係数は高次から）。目標Stepを分岐して入力し、規範出力と実際の \(x\) をMuxで同じPlotterへ送る。文字のωnではなく、計算した数値を入れる。</p>
+</details>
+<p><strong>成功の確認：</strong> 自分で選んだ規範モデルと実験の位置曲線が重なること。合わないときは、Sumの符号、ゲイン、初期値、外乱、PDとP-Dの違いを確認する。dtを半分にしても結論が変わらないか確かめる。</p>
+<h3>I-PD：三次の規範モデルと比べる</h3>
+<p>全員がP-Dに続いてI-PDも設計する。二項係数標準形を使うと、</p>
+<p>\[T_{\mathrm{ref},3}(s)=\frac{\omega_0^3}{(s+\omega_0)^3}
+=\frac{\omega_0^3}{s^3+3\omega_0s^2+3\omega_0^2s+\omega_0^3}\]</p>
+<p>\[\boxed{K_D=3m\omega_0-b,\quad K_P=3m\omega_0^2,\quad K_I=m\omega_0^3}\]</p>
+<div class="task-card" role="note">
+<h3 style="color:#a52121">課題5｜I-PDを規範モデルと比べる〈各自で実施〉</h3>
+<ol>
+<li>\(\omega_0&gt;0\) を選び、上の式で3つのゲインを計算する（\(K_D\ge0\)）。</li>
+<li>外乱0で、I-PDと三次規範モデルの位置波形を重ねる。</li>
+<li>ゲインを固定して一定外乱を加え、外力の大きさを変えて比較する。</li>
+</ol>
+<p><strong>残すもの：</strong> 計算値・比較図・「規範と一致したか／外乱後の偏差は消えたか」。</p>
+</div>
+<details><summary>比較条件の注意</summary>
+<p>Transfer Fnには上の三次式の係数を入力する。PI-Dは分子に \(K_Ps\) があるため、同じゲインでも同じ伝達関数にはならない。規範モデルは目標応答の比較用。外乱ありの曲線との完全一致は求めない。</p>
+</details>
+<h2 id="section-6">7｜次回の発表：自分の発見をPPTにまとめる</h2>
+<div class="task-card" role="note">
+<h3 style="color:#a52121">発表課題｜各自でPPTを作り、次回発表する</h3>
+<p><strong>目安：3枚・5分。自分の発見を話す。</strong></p>
+<ol>
+<li><strong>試したこと：</strong> 調べた問い、条件、変更したゲイン。</li>
+<li><strong>結果：</strong> ζとωnの比較波形、ゲイン計算の1例。</li>
+<li><strong>発見・疑問：</strong> 予想と何が違ったか。試行錯誤と式による設計で、理解がどう変わったか。</li>
+</ol>
+<p><strong>評価のポイント：</strong> 自分の図と計算を根拠に説明できること。うまくいかなかった結果も使ってよい。</p>
+</div>
+<p>図には条件と凡例を書き、モデルを保存して結果を再現できるようにする。授業全体の要約ではなく、自分が確かめたことを選ぶ。</p>
+<details><summary>AIを使えるのは、試行錯誤を終えた後の理論確認から</summary>
+<p>第3〜5節の試行錯誤・目標波形への調整ではAIを使わない。自分の記録とまとめを教員に見せた後、第6節の式の確認や設計の検討に利用してよい。</p>
+<p>質問例：「私はゲインをこう変え、この波形を得ました。自分ではこう考えました。運動方程式と伝達関数から、この説明の正しい点と誤っている点を検討してください。」</p>
+<p>試行錯誤の記録をAIに後から作らせない。AIによる説明を採用した場合も、自分の計算と再実験で確かめ、利用箇所を書く。</p>
+</details>
+<details><summary>うまく動かないとき</summary>
+<ul>
+<li>ずっと0：台車のu入力に線がつながっているか。動力学だけのモデルでは仮入力0のままなので動かない。</li>
+<li>位置が発散：負帰還の符号、ゲイン、積分項を確認。dtを小さくしても発散するなら単なる描画の問題ではない。</li>
+<li>グラフが空：Run後にPlotterを開く。Plotterの入力が接続されているか確認。</li>
+<li>P-Dなのに大きな微分ピーク：目標や誤差を微分していないか。速度出力との接続を確認。</li>
+<li>偏差が予測と合わない：外力dと粘性抵抗bを混同していないか。十分な時間が経過したか、再実行時の初期値も確認。</li>
+</ul>
+</details>
+<h2 id="section-7">参考資料</h2>
+<p><a href="https://sites.google.com/view/ipend2024kobeu/%E3%83%9B%E3%83%BC%E3%83%A0">元の授業ページ</a> · <a href="../../materials/05/references/kobe_lesson4.pdf">第4回資料</a> · <a href="../../materials/05/references/kobe_lesson5.pdf">第5回資料</a> · <a href="https://sim.sysdynlab.com/">SysDynLabの操作ヘルプ（Help）</a></p>
+<nav aria-label="授業の移動" class="lesson-bottom"><a href="../04/">← 第4回へ</a><a href="../../">授業一覧に戻る</a></nav></main></div>
+<footer class="site-footer"><span>曹研究室 · B3基礎教育</span><span>全15回 / 各180分</span></footer>
+</body></html>

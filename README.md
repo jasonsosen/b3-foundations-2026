@@ -2,35 +2,26 @@
 
 [授業一覧](https://jasonsosen.github.io/b3-foundations-2026/)
 
-全15回、各180分の授業です。
+全15回、各180分。11月19日までの内容を掲載しています。
 
-| 回 | 授業資料 |
-|---|---|
-| 第1回 | [ガイダンス・ColabとPython](lessons/01/) / [PDF](materials/01/slides.pdf) |
-| 第2回 | [TerminalでPythonを実行する](lessons/02/) / [PDF](materials/02/slides.pdf) |
-| 第3回 | [シミュレーションとMuJoCo](lessons/03/) / [PDF](materials/03/slides.pdf) / [Notebook](materials/03/notebook.ipynb) |
-| 第4回 | [台車・振子モデルと振子の同定](lessons/04/) / [A Notebook](materials/04/model.ipynb) / [B Notebook](materials/04/identification.ipynb) |
-| 第5〜15回 | 工事中 |
+| 回 | 日付 | 内容 |
+|---|---|---|
+| 1 | 2026/10/01 | [ColabとPythonの基礎](lessons/01/) |
+| 2 | 2026/10/08 | 業界研究会① |
+| 3 | 2026/10/15 | 機械基礎学力確認試験：熱力学・機械力学・計測・制御 |
+| 4 | 2026/10/22 | [ターミナルでPythonプログラムを実行する](lessons/02/) |
+| 5 | 2026/10/29 | [小球のシミュレーション・MuJoCoの基礎](lessons/03/) |
+| 6 | 2026/11/05 | [台車型倒立振子のモデリング・システム同定（任意）](lessons/04/) |
+| 7 | 2026/11/12 | 業界研究会② |
+| 8 | 2026/11/19 | [制御実験：フィードバック制御・P・PD・PID制御](lessons/05/) |
+| 9 | 2026/11/26 |  |
+| 10 | 2026/12/03 |  |
+| 11 | 2026/12/10 |  |
+| 12 | 2026/12/17 |  |
+| 13 | 2027/01/14 |  |
+| 14 | 2027/01/21 |  |
+| 15 | 2027/01/28 |  |
 
-第1〜3回の各ページにPDFとColab実習のリンクを掲載しています。第5〜15回は工事中です。第3回Notebookは独立実行できる2冊に分かれます。
+11月19日の制御実験はSysDynLabを使用します。各自で全方式を実施し、次回は自分の発見をPPTで発表します。試行錯誤・目標波形への調整ではAIを使いません。
 
-- A 小球篇：Euler/RK4、MuJoCoの小球・接触・関節、Terminal、横向き運動・抵抗。
-- B 2リンクロボット篇：各小節の6段階の流れ図、モデル作成、姿勢、トルクによる運動、倒立振子への接続。
-
-AからBへのファイル転送や、実行状態の引き継ぎは不要です。全課題は必修。初見で2冊を180分以内に終える想定ではありません。PDFは従来版v6、実習手順は各Notebookを使います。
-
-第1・2回のColabは元のGoogle Drive教材を開きます。共有範囲は「リンクを知っている全員」、権限は「閲覧者」です。実行・保存するときはGoogleアカウントでログインし、自分のDriveへコピーしてください。
-
-- [第1回 Colab](https://colab.research.google.com/drive/1ZdDFFNfeDRK4dEzME4E3wEAp5zHElpoN?usp=sharing)
-- [第2回 Colab](https://colab.research.google.com/drive/1m3ff0OOlyYH0OrJ8MMpPL3AChTdIDqF0?usp=sharing)
-
-- [第3回A 小球 Colab](https://colab.research.google.com/github/jasonsosen/b3-foundations-2026/blob/main/materials/03/ball.ipynb)
-- [第3回B 2リンク Colab](https://colab.research.google.com/github/jasonsosen/b3-foundations-2026/blob/main/materials/03/two_link_robot.ipynb)
-
-第3回はこのリポジトリの学生用NotebookをColabで直接開きます。旧notebook.ipynbは小球篇と同一の互換入口です。ファイルの手動アップロードは不要です。実行・回答の保存には自分のDriveへコピーしてください。
-
-GitHub Pagesはmainブランチのルートを公開します。
-
-第3回の課題は翌週のPPT発表で報告します。ZIP・CSV・Notebookの提出は不要です。Notebookは自分用の実験記録としてDriveに保存し、発表では自作コード・図や数値・結果の理由を説明します。
-
-第4回は、Aで台車・振子モデルを作り、Bで配布プログラムを実行してシステム同定の式と計算を理解します。次回は各自でAのモデル・実行の流れ・運動結果をPPTで発表します（必須）。Bの実習と、式を用いたシステム同定の説明は任意の加点項目です。
+Colab教材は自分のDriveにコピーして実行してください。GitHub Pagesはmainブランチのルートを公開します。

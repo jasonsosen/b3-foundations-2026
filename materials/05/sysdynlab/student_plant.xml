@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SysDynLabModel version="1">
+  <SimSettings dt="0.002" duration="20" solver="rk4" />
+  <Counters blockId="40" wireId="100" />
+  <Blocks>
+    <Block id="1" type="step" x="60" y="160" label="目標 r [m]" showName="true">
+      <Parameters>
+        <Param name="stepTime" type="number">1</Param>
+        <Param name="initial" type="number">0</Param>
+        <Param name="final" type="number">1</Param>
+      </Parameters>
+    </Block>
+    <Block id="2" type="sum" x="250" y="160" label="誤差 e = r - x" showName="true">
+      <Parameters>
+        <Param name="signs" type="string">+-</Param>
+      </Parameters>
+    </Block>
+    <Block id="3" type="constant" x="470" y="160" label="仮入力 u = 0（制御器に置換）" showName="true">
+      <Parameters>
+        <Param name="value" type="number">0</Param>
+      </Parameters>
+    </Block>
+    <Block id="4" type="step" x="470" y="340" label="外乱 d [N]（初期値 0）" showName="true">
+      <Parameters>
+        <Param name="stepTime" type="number">8</Param>
+        <Param name="initial" type="number">0</Param>
+        <Param name="final" type="number">0</Param>
+      </Parameters>
+    </Block>
+    <Block id="10" type="subsystem" x="720" y="160" label="台車: m xdd = u + d - b v" showName="true" width="250" height="110">
+      <Parameters>
+        <Param name="name" type="string">台車: m xdd = u + d - b v</Param>
+        <Param name="enableMode" type="string">off</Param>
+        <Param name="disableAction" type="string">reset</Param>
+      </Parameters>
+    </Block>
+    <Block id="5" type="mux" x="1100" y="140" label="r / x" showName="true">
+      <Parameters>
+        <Param name="nInputs" type="number">2</Param>
+      </Parameters>
+    </Block>
+    <Block id="6" type="scope" x="1290" y="140" label="位置: r と x [m]" showName="true">
+      <Parameters>
+        <Param name="nInputs" type="number">1</Param>
+        <Param name="timeWindow" type="number">20</Param>
+      </Parameters>
+    </Block>
+    <Block id="7" type="scope" x="720" y="460" label="制御入力 u [N]" showName="true">
+      <Parameters>
+        <Param name="nInputs" type="number">1</Param>
+        <Param name="timeWindow" type="number">20</Param>
+      </Parameters>
+    </Block>
+    <Block id="8" type="scope" x="1100" y="340" label="速度 v [m/s]" showName="true">
+      <Parameters>
+        <Param name="nInputs" type="number">1</Param>
+        <Param name="timeWindow" type="number">20</Param>
+      </Parameters>
+    </Block>
+    <Block id="11" type="inport" x="60" y="140" label="u [N]" showName="true" parent="10">
+      <Parameters>
+        <Param name="port" type="number">1</Param>
+      </Parameters>
+    </Block>
+    <Block id="12" type="inport" x="60" y="260" label="d [N]" showName="true" parent="10">
+      <Parameters>
+        <Param name="port" type="number">2</Param>
+      </Parameters>
+    </Block>
+    <Block id="13" type="sum" x="240" y="160" label="u + d - b v" showName="true" parent="10">
+      <Parameters>
+        <Param name="signs" type="string">++-</Param>
+      </Parameters>
+    </Block>
+    <Block id="14" type="gain" x="420" y="160" label="1/m = 1" showName="true" parent="10">
+      <Parameters>
+        <Param name="K" type="number">1</Param>
+      </Parameters>
+    </Block>
+    <Block id="15" type="integrator" x="600" y="160" label="速度 v（初期値 0）" showName="true" parent="10">
+      <Parameters>
+        <Param name="ic" type="number">0</Param>
+        <Param name="min" type="string">-Infinity</Param>
+        <Param name="max" type="string">Infinity</Param>
+      </Parameters>
+    </Block>
+    <Block id="16" type="integrator" x="800" y="160" label="位置 x（初期値 0）" showName="true" parent="10">
+      <Parameters>
+        <Param name="ic" type="number">0</Param>
+        <Param name="min" type="string">-Infinity</Param>
+        <Param name="max" type="string">Infinity</Param>
+      </Parameters>
+    </Block>
+    <Block id="17" type="gain" x="500" y="360" label="粘性抵抗 b = 0.4" showName="true" parent="10">
+      <Parameters>
+        <Param name="K" type="number">0.4</Param>
+      </Parameters>
+    </Block>
+    <Block id="18" type="outport" x="1040" y="160" label="x [m]" showName="true" parent="10">
+      <Parameters>
+        <Param name="port" type="number">1</Param>
+      </Parameters>
+    </Block>
+    <Block id="19" type="outport" x="1040" y="320" label="v [m/s]" showName="true" parent="10">
+      <Parameters>
+        <Param name="port" type="number">2</Param>
+      </Parameters>
+    </Block>
+  </Blocks>
+  <Wires>
+    <Wire id="1" fromBlock="1" fromPort="0" toBlock="2" toPort="0" />
+    <Wire id="2" fromBlock="10" fromPort="0" toBlock="2" toPort="1" waypoints="1010,215;1010,580;210,580;210,205" />
+    <Wire id="3" fromBlock="3" fromPort="0" toBlock="10" toPort="0" />
+    <Wire id="4" fromBlock="4" fromPort="0" toBlock="10" toPort="1" />
+    <Wire id="5" fromBlock="1" fromPort="0" toBlock="5" toPort="0" waypoints="190,185;190,50;1060,50;1060,165" />
+    <Wire id="6" fromBlock="10" fromPort="0" toBlock="5" toPort="1" />
+    <Wire id="7" fromBlock="5" fromPort="0" toBlock="6" toPort="0" />
+    <Wire id="8" fromBlock="3" fromPort="0" toBlock="7" toPort="0" waypoints="650,185;650,485" />
+    <Wire id="9" fromBlock="10" fromPort="1" toBlock="8" toPort="0" />
+    <Wire id="10" fromBlock="11" fromPort="0" toBlock="13" toPort="0" parent="10" />
+    <Wire id="11" fromBlock="12" fromPort="0" toBlock="13" toPort="1" parent="10" />
+    <Wire id="12" fromBlock="17" fromPort="0" toBlock="13" toPort="2" parent="10" />
+    <Wire id="13" fromBlock="13" fromPort="0" toBlock="14" toPort="0" parent="10" />
+    <Wire id="14" fromBlock="14" fromPort="0" toBlock="15" toPort="0" parent="10" />
+    <Wire id="15" fromBlock="15" fromPort="0" toBlock="16" toPort="0" parent="10" />
+    <Wire id="16" fromBlock="15" fromPort="0" toBlock="17" toPort="0" parent="10" />
+    <Wire id="17" fromBlock="16" fromPort="0" toBlock="18" toPort="0" parent="10" />
+    <Wire id="18" fromBlock="15" fromPort="0" toBlock="19" toPort="0" parent="10" />
+  </Wires>
+</SysDynLabModel>
