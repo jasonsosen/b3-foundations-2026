@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="回転型倒立振子と二輪ロボットから一つを選び、MuJoCoでシステム同定と倒立制御を試します。">
+<title>第10回 倒立安定化実験｜回転型倒立振子と二輪ロボット｜曹研究室 B3基礎教育</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+<style>
+.lesson10 .notebook-section{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.lesson10 h2{font-size:22px;margin-bottom:12px}.lesson10 p{margin:12px 0;line-height:1.9}
+.lesson10 .button.colab{background:#b91c1c;border:1px solid #b91c1c;color:#fff}
+.lesson10 .button.colab:hover{background:#991b1b;border-color:#991b1b}
+.lesson10 .material-links{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px}
+.lesson10 .colab-note{margin-top:20px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">曹</span><span>曹研究室<span class="brand-sub">2026年度 / B3基礎教育</span></span></a><a class="all-lessons" href="../../">授業一覧</a></header>
+<div class="lesson-layout">
+<aside class="course-nav course-schedule"><p>授業日程</p><nav aria-label="全15回の授業日程"><ol><li><a class="schedule-entry" href="../01/"><span class="schedule-meta"><span>第1回</span><time datetime="2026-10-01">2026/10/01</time></span><span class="schedule-title">ColabとPythonの基礎</span></a></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第2回</span><time datetime="2026-10-08">2026/10/08</time></span><span class="schedule-title">業界研究会①</span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第3回</span><time datetime="2026-10-15">2026/10/15</time></span><span class="schedule-title">機械基礎学力確認試験：熱力学・機械力学・計測・制御</span></div></li><li><a class="schedule-entry" href="../02/"><span class="schedule-meta"><span>第4回</span><time datetime="2026-10-22">2026/10/22</time></span><span class="schedule-title">ターミナルでPythonプログラムを実行する</span></a></li><li><a class="schedule-entry" href="../03/"><span class="schedule-meta"><span>第5回</span><time datetime="2026-10-29">2026/10/29</time></span><span class="schedule-title">小球のシミュレーション・MuJoCoの基礎</span></a></li><li><a class="schedule-entry" href="../04/"><span class="schedule-meta"><span>第6回</span><time datetime="2026-11-05">2026/11/05</time></span><span class="schedule-title">台車型倒立振子のモデリング・システム同定（任意）</span></a></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第7回</span><time datetime="2026-11-12">2026/11/12</time></span><span class="schedule-title">業界研究会②</span></div></li><li><a class="schedule-entry" href="../05/"><span class="schedule-meta"><span>第8回</span><time datetime="2026-11-19">2026/11/19</time></span><span class="schedule-title">制御実験：フィードバック制御・P・PD・PID制御</span></a></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第9回</span><time datetime="2026-11-26">2026/11/26</time></span></div></li><li><a class="schedule-entry" href="../10/" aria-current="page"><span class="schedule-meta"><span>第10回</span><time datetime="2026-12-03">2026/12/03</time></span><span class="schedule-title">倒立安定化実験｜回転型倒立振子と二輪ロボット</span></a></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第11回</span><time datetime="2026-12-10">2026/12/10</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第12回</span><time datetime="2026-12-17">2026/12/17</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第13回</span><time datetime="2027-01-14">2027/01/14</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第14回</span><time datetime="2027-01-21">2027/01/21</time></span></div></li><li><div class="schedule-entry"><span class="schedule-meta"><span>第15回</span><time datetime="2027-01-28">2027/01/28</time></span></div></li></ol></nav></aside>
+<main id="main" class="lesson-page lesson10">
+<nav class="breadcrumb" aria-label="パンくず"><a href="../../">B3基礎教育</a><span>/</span><span>第10回</span></nav>
+<header class="lesson-heading"><p class="course-label">第10回 / 2026年12月3日</p><h1>倒立安定化実験｜回転型倒立振子と二輪ロボット</h1>
+<p>回転型倒立振子はアームを回し、二輪ロボットは車輪を動かして倒立を保ちます。初めにモータ入力をゼロにして3Dアニメーションを見てから、一方を選んで実験してください。</p></header>
+<div class="pdf-actions"><a class="button colab" href="https://colab.research.google.com/github/jasonsosen/b3-foundations-2026/blob/main/materials/10/stabilization.ipynb" target="_blank" rel="noopener">Colabで開いて実験する ↗</a><a class="download-link" href="../../materials/10/stabilization.ipynb" download>ノートブックをダウンロード</a></div>
+<p class="colab-note">Colabの「ファイル」→「ドライブにコピーを保存」で、自分の実験と結果を保存できます。</p>
+<section class="notebook-section" aria-labelledby="assignment"><h2 id="assignment">課題 （発表：２週間後）</h2>
+<p><strong>A（回転型倒立振子）か B（二輪ロボット）のどちらか一つを選び、以下の課題には同じモデルを使ってください。</strong></p>
+<p>自分の疑問をAIに尋ね、得られた方法を試してください。その方法やコードの背景にある理論を、自分の言葉で説明できるようにしてください。</p>
+<p>１．復習：上記のコードをしっかり理解すること。</p>
+<p>２．実機の場合、このロボットの<strong>運動方程式</strong>を導くことができること。
+    <strong>単に式を表すことではなく、導く過程を説明できること。</strong></p>
+<p>３．<strong>自分で実験を組み、シミュレーションデータからパラメータを一つ推定する</strong></p>
+<p>第2問の運動方程式から、実機では値が分かりにくいパラメータを一つ選びます。選んだモデルを実機に見立て、必要なセルを自分で追加して実験してください。</p>
+<ol>
+<li><strong>測る。</strong> 何を推定するかを決め、その値の違いが波形に現れそうな初期角度とモータ入力を考えます。その条件で <code>simulate</code> を実行し、返り値の2番目のログから時刻・入力・使う観測量を取り出してください。</li>
+<li><strong>推定する。</strong> ログと第2問の運動方程式を使って値を求め、単位を添えて表示してください。モデルの設定値は答え合わせまで伏せておきます。</li>
+<li><strong>確かめる。</strong> 初期角度か入力を変え、もう一度データを取ります。先ほどの推定値をそのまま使い、同じ条件で計算した予測と新しい観測を一枚のグラフに重ねてください。最後に推定値と設定値を比べ、波形がどこまで合ったかを一言でまとめましょう。</li>
+</ol>
+<p>４．<strong>選んだモデルを倒立させ、制御方法を選んだ理由を説明する。</strong></p>
+<ul>
+<li>どの量を測り、どうモータのトルクを決めましたか。制御則を式で示し、その方法を選んだ理由を説明してください。</li>
+<li>傾きだけを使ったPID制御でも目的を達成できますか。初期角度・実験時間・トルク上限をそろえて試し、自分の方法と比べてください。</li>
+<li>倒立を保てたか、どの波形から判断しましたか。傾きに加えて、Aではアーム角、Bでは車体の移動距離にも注目してください。</li>
+</ul>
+<p>５．<strong>ゲインを一つ変えると、動きはどう変わりますか。</strong></p>
+<p>他の条件をそろえ、変更前と変更後の波形を重ねてください。揺れの大きさや落ち着くまでの時間を手がかりに、最終的な値を選んだ理由を説明してください。</p>
+<p>時間の余裕があれば、PPTを作成してください。（上の５つ要素を踏まえて紹介する、ページ数８枚以上）</p>
+<p>６．<strong>発展課題</strong>：AIの深層学習（強化学習）で倒立させること。
+    <strong>理論を理解する。実際のアルゴリズムを実行すること。</strong></p>
+</section>
+<nav class="lesson-bottom" aria-label="授業の移動"><a href="../../">授業一覧に戻る</a></nav>
+</main></div>
+
+<footer class="site-footer"><span>曹研究室 · B3基礎教育</span><span>全15回 / 各180分</span></footer>
+</body></html>
